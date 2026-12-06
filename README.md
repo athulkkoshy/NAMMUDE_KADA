@@ -1,93 +1,199 @@
-# 🛍️ NAMUDE KADDA - Full-Stack E-Commerce Web Application
+# Namude Kadda – Local E-Commerce Platform
 
-> **Nammude Kadda. Nammude Shopping.**  
-> A full-stack local e-commerce platform connecting shoppers with nearby sellers and stores.
+**Nammude Kadda. Nammude Shopping.**
+
+Namude Kadda is a local-shopping marketplace prototype that connects shoppers with products and nearby stores. The project includes a web frontend, a Flask API backed by MySQL, shopping-cart and order endpoints, user registration and login, and a product-recommendation endpoint.
 
 ---
 
-## 📁 Project Directory Structure
+## Project Features
+
+- **Product browsing:** Loads product listings from the MySQL-backed API.
+- **Search and categories:** Searches products and filters by category.
+- **Local stores:** Displays local seller/store information.
+- **Shopping cart:** Supports cart retrieval, adding items, and removing items.
+- **User accounts:** Provides registration and login API endpoints.
+- **Order flow:** Includes order creation and order-history endpoints.
+- **Kadda AI:** Provides product recommendations from a user's shopping request using the backend's current matching logic.
+- **Responsive interface:** Marketplace layout with navigation, product cards, cart, and account modals.
+
+This is a project prototype. The demo data, API behaviour, database setup, and local environment determine which features are available when running it.
+
+## Technology Stack
+
+| Area | Technology |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript |
+| Backend (primary documented setup) | Python, Flask, Flask-CORS |
+| Database | MySQL |
+| Python database driver | mysql-connector-python |
+| Environment configuration | python-dotenv |
+| Alternate backend scaffold | Node.js, Express, mysql2, bcryptjs |
+
+## Repository Structure
+
+The project files are grouped by responsibility. The frontend remains in its own folder and the Flask API runs from the backend folder.
 
 ```text
-NAMUDE-KADDA/
+NAMMUDE_KADA/
 │
 ├── frontend/
-│   ├── index.html          # Main web page (semantic HTML5 structure)
-│   ├── style.css           # Styling (Purple/Orange/Lime theme, responsive layout)
-│   └── script.js           # Client-side logic & API communication (fetch)
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
 │
-└── backend/
-    ├── server.js           # Main Express server & middleware setup
-    ├── db.js               # MySQL connection pool configuration
-    ├── schema.sql          # Database tables and initial seed data
-    ├── package.json        # Dependencies (Express, MySQL2, CORS, Dotenv, Bcryptjs)
-    ├── .env                # Database credentials & port configuration (ignored by git)
-    ├── .env.example        # Template for environment configuration
-    ├── .gitignore          # Ignores node_modules and .env
-    │
-    ├── routes/
-    │   ├── productRoutes.js # /api/products endpoints
-    │   ├── cartRoutes.js    # /api/cart endpoints
-    │   ├── storeRoutes.js   # /api/stores endpoints
-    │   ├── userRoutes.js    # /api/users endpoints
-    │   ├── orderRoutes.js   # /api/orders endpoints
-    │   └── aiRoutes.js      # /api/ai endpoints
-    │
-    └── controllers/
-        ├── productController.js # Handles product queries, categories & search
-        ├── cartController.js    # Handles cart additions, updates & deletions
-        ├── storeController.js   # Handles local store listings
-        ├── userController.js    # Handles user signup, login & bcrypt hashing
-        ├── orderController.js   # Handles transactions, checkout & order history
-        └── aiController.js       # Natural language shopping recommendation engine
+├── backend/
+│   ├── app.py
+│   ├── schema.sql
+│   ├── requirements.txt
+│   ├── .env.example
+│   ├── db.js
+│   ├── server.js
+│   ├── package.json
+│   └── package-lock.json
+│
+├── scripts/
+│   ├── start.bat
+│   └── start-python.bat
+│
+├── .gitignore
+└── README.md
 ```
 
----
+> The Flask backend is the primary documented run path. The Express server file currently references route modules under `backend/routes/` that are not included in this repository snapshot, so the Node.js option is not yet complete.
 
-## 🚀 How to Run the Application
+## Getting Started
 
-### 1. Start the MySQL Database
-Make sure your MySQL server is running on port `3306`.
-If you haven't imported the database schema yet, run:
+### 1. Requirements
+
+Install the following before running the project:
+
+- Python 3.10 or later
+- MySQL Server
+- Node.js only if you plan to work on the alternate Express backend
+
+### 2. Clone the repository
+
+```bash
+git clone https://github.com/athulkkoshy/NAMMUDE_KADA.git
+cd NAMMUDE_KADA
+```
+
+### 3. Create the backend environment file
+
+Copy the example file:
+
+**Windows PowerShell**
+```powershell
+Copy-Item backend/.env.example backend/.env
+```
+
+**macOS / Linux**
+```bash
+cp backend/.env.example backend/.env
+```
+
+Open `backend/.env` and set your local MySQL credentials. Do not commit this file.
+
+### 4. Create the database and tables
+
+Make sure the MySQL service is running, then run the SQL schema from the repository root:
+
 ```bash
 mysql -u root -p < backend/schema.sql
 ```
-*(Enter your MySQL password when prompted).*
 
-### 2. Configure Backend Credentials
-Check `backend/.env` and update `DB_PASSWORD` to match your MySQL password if you have one:
-```env
-PORT=5000
-DB_HOST=localhost
-DB_PORT=3306
-DB_USER=root
-DB_PASSWORD=YOUR_MYSQL_PASSWORD
-DB_NAME=namude_kadda
+Enter your MySQL password when prompted. The database name is `namude_kadda`.
+
+### 5. Install Python dependencies
+
+```bash
+python -m venv .venv
 ```
 
-### 3. Start the Backend Server (Choose Either Node.js OR Python)
+Activate the virtual environment:
 
-You have two interchangeable backend options! Both connect to the exact same MySQL database and serve the exact same frontend.
+**Windows PowerShell**
+```powershell
+.venv\Scripts\Activate.ps1
+```
 
-#### Option A: Node.js / Express
+**macOS / Linux**
+```bash
+source .venv/bin/activate
+```
+
+Install the backend packages:
+
+```bash
+pip install -r backend/requirements.txt
+```
+
+### 6. Start the Flask backend
+
 ```bash
 cd backend
-npm install
-npm start
-```
-*(Or double-click `start.bat` on Windows)*
-
-#### Option B: Python / Flask
-```bash
-pip install flask flask-cors mysql-connector-python python-dotenv
 python app.py
 ```
-*(Or double-click `start-python.bat` on Windows)*
 
-Either backend will start on: **`http://localhost:5000`**
+The backend runs on:
 
-### 4. Open the Frontend
-You can run the frontend in either of two easy ways:
-- **Option A (VS Code Live Server):** Right-click `frontend/index.html` in VS Code and select **"Open with Live Server"**.
-- **Option B (Direct Backend URL):** Open your browser and navigate to:  
-  **`http://localhost:5000/frontend/index.html`**
+- Frontend: [http://localhost:5000/frontend/](http://localhost:5000/frontend/)
+- API health/root: [http://localhost:5000/](http://localhost:5000/)
+- Products API: [http://localhost:5000/api/products](http://localhost:5000/api/products)
+- Stores API: [http://localhost:5000/api/stores](http://localhost:5000/api/stores)
 
+The Flask app serves the files from the `frontend/` folder, so use the frontend URL above to keep API calls on the same origin.
+
+### Windows launcher
+
+You can also run `scripts/start-python.bat` from File Explorer after completing the database and Python dependency setup.
+
+## Database
+
+The schema file `backend/schema.sql` creates the `namude_kadda` database and its marketplace tables, including product, store, user, cart, and order data.
+
+## Environment Variables
+
+Set these values in your local `backend/.env` file:
+
+| Variable | Purpose | Example |
+|---|---|---|
+| `PORT` | Flask server port | `5000` |
+| `DB_HOST` | MySQL host | `localhost` |
+| `DB_PORT` | MySQL port | `3306` |
+| `DB_USER` | MySQL username | `root` |
+| `DB_PASSWORD` | MySQL password | Your local password |
+| `DB_NAME` | Database name | `namude_kadda` |
+
+Never put real credentials in source code or commit your `.env` file.
+
+## Notes and Limitations
+
+- A running MySQL server and an imported schema are required for database-backed features.
+- The current Express backend is an incomplete alternative: its referenced `routes/` modules are absent. Use the Flask backend for the documented local run path.
+- The repository's demo credentials and sample content should be treated as development-only, not production authentication.
+- A production deployment would need HTTPS, secure session/token handling, input validation, rate limiting, payment integration, and a managed database configuration.
+
+## Future Improvements
+
+- Complete and test the Express route/controller modules.
+- Add seller registration and store-management tools.
+- Add secure session management and role-based access.
+- Integrate a production payment gateway.
+- Add delivery tracking and order notifications.
+- Improve recommendation quality and explainability.
+- Deploy the frontend and API with production environment configuration.
+
+## Developer
+
+**Athul K Koshy**  
+BCA – Artificial Intelligence & Machine Learning
+
+- **GitHub:** [@athulkkoshy](https://github.com/athulkkoshy)
+- **LinkedIn:** [Connect with me](https://www.linkedin.com/in/athul-k-koshy-340bb8325/)
+- **Portfolio:** [Visit my portfolio](https://athulkkoshy1.netlify.app/)
+
+---
+
+*Built as a full-stack local e-commerce project.*

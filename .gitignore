@@ -1,4 +1,27 @@
+# Node.js
 node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Environment and local secrets
 .env
+.env.*
+!.env.example
+backend/.env
+
+# Build / editor / OS files
+dist/
+build/
 .DS_Store
+Thumbs.db
+.vscode/
+.idea/
 *.log
